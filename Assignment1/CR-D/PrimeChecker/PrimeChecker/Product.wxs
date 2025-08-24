@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+	<Product Id="*"
+			 Name="PrimeChecker"
+			 Language="1033"
+			 Version="1.1.0.0"
+			 Manufacturer="Abir"
+			 UpgradeCode="e6c52596-62a5-446a-b5ac-7acd194d1642">
+
+		<Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+		<MediaTemplate />
+
+		<Feature Id="MainFeature" Title="PrimeChecker" Level="1">
+			<ComponentGroupRef Id="ProductComponents" />
+			<ComponentGroupRef Id="Shortcuts" />
+		</Feature>
+	</Product>
+
+	<Fragment>
+		<Directory Id="TARGETDIR" Name="SourceDir">
+			<Directory Id="ProgramFilesFolder">
+				<Directory Id="INSTALLFOLDER" Name="PrimeChecker" />
+			</Directory>
+			<Directory Id="ProgramMenuFolder">
+				<Directory Id="AppProgramMenuDir" Name="PrimeChecker" />
+			</Directory>
+		</Directory>
+	</Fragment>
+
+	<Fragment>
+		<ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+			<ComponentRef Id="PrimeExeComponent" />
+			<ComponentRef Id="MathDllComponent" />
+			<ComponentRef Id="FormatDllComponent" />
+		</ComponentGroup>
+
+		<DirectoryRef Id="INSTALLFOLDER">
+			<!-- PrimeCheckerApp.exe -->
+			<Component Id="PrimeExeComponent" Guid="*">
+				<File Id="PrimeExeFile" Source="$(var.PrimeCheckerApp.TargetPath)" KeyPath="yes" />
+			</Component>
+
+			<!-- MathLib.dll -->
+			<Component Id="MathDllComponent" Guid="*">
+				<File Id="MathDllFile" Source="$(var.MathLib.TargetPath)" KeyPath="yes" />
+			</Component>
+
+			<!-- New FormatLib.dll -->
+			<Component Id="FormatDllComponent" Guid="*">
+				<File Id="FormatDllFile" Source="$(var.FormatLib.TargetPath)" KeyPath="yes" />
+			</Component>
+		</DirectoryRef>
+	</Fragment>
+
+	<Fragment>
+		<ComponentGroup Id="Shortcuts" Directory="AppProgramMenuDir">
+			<Component Id="ProgramMenuShortcuts" Guid="*">
+				<Shortcut Id="PrimeCheckerShortcut"
+						  Name="Prime Checker"
+						  Target="[INSTALLFOLDER]PrimeCheckerApp.exe"
+						  WorkingDirectory="INSTALLFOLDER" />
+				<RemoveFolder Id="RemoveAppProgramMenuDir" On="uninstall" />
+				<RegistryValue Root="HKCU"
+							   Key="Software\PrimeChecker"
+							   Name="installed"
+							   Type="integer"
+							   Value="1"
+							   KeyPath="yes" />
+			</Component>
+		</ComponentGroup>
+	</Fragment>
+</Wix>

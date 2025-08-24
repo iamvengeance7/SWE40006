@@ -1,0 +1,7 @@
+C:\Users\Redwan\source\repos\hello\hello\bin\Debug\cab1.cab
+C:\Users\Redwan\source\repos\hello\hello\bin\Debug\hello.msi
+C:\Users\Redwan\source\repos\hello\hello\bin\Debug\hello.wixpdb
+obj\Debug\Product.wixobj
+obj\Debug\hello.wixproj.BindContentsFileListnull.txt
+obj\Debug\hello.wixproj.BindOutputsFileListnull.txt
+obj\Debug\hello.wixproj.BindBuiltOutputsFileListnull.txt

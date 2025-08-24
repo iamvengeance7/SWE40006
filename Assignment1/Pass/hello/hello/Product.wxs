@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+	<Product Id="*" Name="HelloTestApp" Language="1033" Version="1.0.0.0"
+			 Manufacturer="YourName" UpgradeCode="c30ef28c-95ef-4a80-bda2-c8e66bb01a9b">
+		<Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+		<MediaTemplate />
+
+		<Feature Id="MainFeature" Title="HelloTestApp" Level="1">
+			<ComponentGroupRef Id="ProductComponents" />
+			<ComponentGroupRef Id="Shortcuts" />
+		</Feature>
+	</Product>
+
+	<!-- Install path + Start Menu folder -->
+	<Fragment>
+		<Directory Id="TARGETDIR" Name="SourceDir">
+			<Directory Id="ProgramFilesFolder">
+				<Directory Id="INSTALLFOLDER" Name="HelloTestApp" />
+			</Directory>
+			<Directory Id="ProgramMenuFolder">
+				<Directory Id="AppProgramMenuDir" Name="HelloTestApp" />
+			</Directory>
+		</Directory>
+	</Fragment>
+
+	<!-- Installable files -->
+	<Fragment>
+		<ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+			<ComponentRef Id="HelloExeComponent" />
+		</ComponentGroup>
+
+		<DirectoryRef Id="INSTALLFOLDER">
+			<Component Id="HelloExeComponent" Guid="*">
+				<File Id="HelloExeFile"
+					  Source="$(var.HelloTestApp.TargetPath)"
+					  KeyPath="yes" />
+			</Component>
+		</DirectoryRef>
+	</Fragment>
+
+	<!-- Start Menu shortcut -->
+	<Fragment>
+		<ComponentGroup Id="Shortcuts" Directory="AppProgramMenuDir">
+			<Component Id="ProgramMenuShortcuts" Guid="*">
+				<Shortcut Id="HelloTestShortcut"
+						  Name="HelloTestApp"
+						  Description="Launch HelloTestApp"
+						  Target="[INSTALLFOLDER]HelloTestApp.exe"
+						  WorkingDirectory="INSTALLFOLDER" />
+				<RemoveFolder Id="RemoveAppProgramMenuDir" On="uninstall" />
+				<RegistryValue Root="HKCU" Key="Software\HelloTestApp" Name="installed"
+							   Type="integer" Value="1" KeyPath="yes"/>
+			</Component>
+		</ComponentGroup>
+	</Fragment>
+</Wix>

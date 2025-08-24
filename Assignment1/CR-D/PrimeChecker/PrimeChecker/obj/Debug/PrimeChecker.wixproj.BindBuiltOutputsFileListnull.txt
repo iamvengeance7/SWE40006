@@ -1,0 +1,3 @@
+C:\Users\Redwan\source\repos\PrimeChecker\PrimeChecker\bin\Debug\cab1.cab
+C:\Users\Redwan\source\repos\PrimeChecker\PrimeChecker\bin\Debug\PrimeChecker.msi
+C:\Users\Redwan\source\repos\PrimeChecker\PrimeChecker\bin\Debug\PrimeChecker.wixpdb

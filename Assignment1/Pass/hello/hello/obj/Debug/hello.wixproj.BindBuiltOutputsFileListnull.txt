@@ -1,0 +1,3 @@
+C:\Users\Redwan\source\repos\hello\hello\bin\Debug\cab1.cab
+C:\Users\Redwan\source\repos\hello\hello\bin\Debug\hello.msi
+C:\Users\Redwan\source\repos\hello\hello\bin\Debug\hello.wixpdb

@@ -1,0 +1,7 @@
+C:\Users\Redwan\source\repos\PrimeChecker\PrimeChecker\bin\Debug\cab1.cab
+C:\Users\Redwan\source\repos\PrimeChecker\PrimeChecker\bin\Debug\PrimeChecker.msi
+C:\Users\Redwan\source\repos\PrimeChecker\PrimeChecker\bin\Debug\PrimeChecker.wixpdb
+obj\Debug\Product.wixobj
+obj\Debug\PrimeChecker.wixproj.BindContentsFileListnull.txt
+obj\Debug\PrimeChecker.wixproj.BindOutputsFileListnull.txt
+obj\Debug\PrimeChecker.wixproj.BindBuiltOutputsFileListnull.txt

@@ -1,0 +1,3 @@
+C:\Users\Redwan\source\repos\PrimeChecker\Debug\FormatLib.dll
+C:\Users\Redwan\source\repos\PrimeChecker\Debug\MathLib.dll
+C:\Users\Redwan\source\repos\PrimeChecker\Debug\PrimeCheckerApp.exe
